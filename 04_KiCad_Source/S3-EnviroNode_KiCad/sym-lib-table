@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ESP32S3_IoT")(type "KiCad")(uri "${KIPRJMOD}/04_Libraries/Symbols/ESP32S3_IoT.kicad_sym")(options "")(descr "Project symbols: KiCad 10 std copies + custom from manufacturer datasheets"))
+)

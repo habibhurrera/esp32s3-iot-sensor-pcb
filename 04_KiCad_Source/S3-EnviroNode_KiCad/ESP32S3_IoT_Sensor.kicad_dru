@@ -1,0 +1,32 @@
+(version 1)
+# Custom rules — ESP32S3_IoT_Sensor Rev A (JLCPCB, tightened). Values: 03_Calculations/CALCULATIONS.md
+
+# USB D+/D- coupled CPW: 0.20 mm traces, 0.25 mm pair gap, 0.40 mm gap to ground pour (calc 89.5 ohm)
+(rule "USB pair to pour"
+	(constraint clearance (min 0.4mm))
+	(condition "A.NetClass == 'USB' && B.Type == 'Zone'"))
+# Full-Speed USB (12 Mb/s, 83 ns bit time): skew matched PER PAIR; 8 mm ~ 50 ps -> irrelevant at FS
+(rule "USB width"
+	(condition "A.NetClass == 'USB'")
+	(constraint track_width (min 0.2mm) (opt 0.2mm) (max 0.2mm)))
+(rule "USB pair connector->ESD"
+	(condition "A.NetName == '/USB_C_DP' || A.NetName == '/USB_C_DN'")
+	(constraint diff_pair_gap (min 0.2mm))
+	(constraint skew (max 8mm)))
+(rule "USB pair ESD->MCU"
+	(condition "A.NetName == '/USB_DP' || A.NetName == '/USB_DN'")
+	(constraint diff_pair_gap (min 0.2mm))
+	(constraint skew (max 8mm)))
+
+# Power nets: 0.5 mm preferred; never below the IPC-2221 width for 1 A / 10 C rise (0.30 mm, CALCULATIONS.md)
+# (short neck-downs into fine-pitch pads are allowed down to that limit)
+(rule "Power min width"
+	(condition "A.NetClass == 'PWR'")
+	(constraint track_width (min 0.3mm) (opt 0.5mm)))
+
+# JLCPCB assembly: pad-to-board-edge and silk margins
+(rule "Silk to board edge"
+	(condition "A.Layer == 'F.SilkS' || A.Layer == 'B.SilkS'")
+	(constraint edge_clearance (min 0.3mm)))
+(rule "Hole to hole JLC"
+	(constraint hole_to_hole (min 0.5mm)))
